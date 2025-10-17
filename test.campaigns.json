@@ -1,0 +1,100 @@
+[{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f2"
+  },
+  "name": "Summer Sale",
+  "status": "Active",
+  "clicks": 150,
+  "cost": 45.99,
+  "impressions": 1000
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f3"
+  },
+  "name": "Black Friday",
+  "status": "Paused",
+  "clicks": 320,
+  "cost": 89.5,
+  "impressions": 2500
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f4"
+  },
+  "name": "Winter Deals",
+  "status": "Paused",
+  "clicks": 210,
+  "cost": 60,
+  "impressions": 1800
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f5"
+  },
+  "name": "Holiday Promo",
+  "status": "Active",
+  "clicks": 170,
+  "cost": 50.25,
+  "impressions": 1300
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f6"
+  },
+  "name": "Flash Sale",
+  "status": "Paused",
+  "clicks": 190,
+  "cost": 35.75,
+  "impressions": 1400
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f7"
+  },
+  "name": "Cyber Monday",
+  "status": "Paused",
+  "clicks": 260,
+  "cost": 78.9,
+  "impressions": 2200
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f8"
+  },
+  "name": "Spring Offers",
+  "status": "Active",
+  "clicks": 130,
+  "cost": 40,
+  "impressions": 1100
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95f9"
+  },
+  "name": "New Arrivals",
+  "status": "Paused",
+  "clicks": 145,
+  "cost": 55,
+  "impressions": 1600
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95fa"
+  },
+  "name": "Clearance Sale",
+  "status": "Paused",
+  "clicks": 100,
+  "cost": 20.99,
+  "impressions": 900
+},
+{
+  "_id": {
+    "$oid": "68ef9a5acc29224ceabc95fb"
+  },
+  "name": "Mega Discount",
+  "status": "Active",
+  "clicks": 300,
+  "cost": 99.99,
+  "impressions": 3000
+}]
