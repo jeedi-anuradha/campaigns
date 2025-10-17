@@ -1,30 +1,37 @@
 import { useEffect, useState } from "react";
+import "./styles.css";
 
 function MainPage() {
   const [campaigns, setCampaigns] = useState([]);
   const [filter, setFilter] = useState("All");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5001/campaigns")
+    fetch("https://campaigns-1.onrender.com/campaigns")
       .then((res) => res.json())
-      .then((data) => setCampaigns(data.data))
-      .catch((err) => console.error("Error fetching campaigns:", err));
+      .then((data) => {
+        setCampaigns(data.data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching campaigns:", err);
+        setLoading(false);
+      });
   }, []);
 
-  const filtered = filter === "All"
-    ? campaigns
-    : campaigns.filter((c) => c.status === filter);
+  const filtered =
+    filter === "All" ? campaigns : campaigns.filter((c) => c.status === filter);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <h1 className="text-3xl font-bold mb-6 text-center">Marketing Campaigns</h1>
+    <div className="main-container">
+      <h1 className="page-title">Marketing Campaigns</h1>
 
-      <div className="mb-4 flex justify-end">
-        <label className="mr-2 font-medium">Filter:</label>
+      <div className="filter-container">
+        <label className="filter-label">Filter:</label>
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="border rounded px-2 py-1"
+          className="filter-select"
         >
           <option value="All">All</option>
           <option value="Active">Active</option>
@@ -32,37 +39,43 @@ function MainPage() {
         </select>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="min-w-full bg-white rounded shadow">
-          <thead>
-            <tr className="bg-gray-200 text-left">
-              <th className="p-3">Campaign Name</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Clicks</th>
-              <th className="p-3">Cost</th>
-              <th className="p-3">Impressions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((c, idx) => (
-              <tr key={idx} className="border-t hover:bg-gray-50">
-                <td className="p-3">{c.name}</td>
-                <td className="p-3">{c.status}</td>
-                <td className="p-3">{c.clicks}</td>
-                <td className="p-3">${c.cost.toFixed(2)}</td>
-                <td className="p-3">{c.impressions}</td>
-              </tr>
-            ))}
-            {filtered.length === 0 && (
+      {loading ? (
+        <div className="loader"></div>
+      ) : (
+        <div className="table-container">
+          <table className="campaign-table">
+            <thead>
               <tr>
-                <td colSpan="5" className="p-3 text-center text-gray-500">
-                  No campaigns found.
-                </td>
+                <th>S.No</th>
+                <th>Campaign Name</th>
+                <th>Status</th>
+                <th>Clicks</th>
+                <th>Cost</th>
+                <th>Impressions</th>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {filtered.map((c, idx) => (
+                <tr key={idx}>
+                  <td>{idx+1}</td>
+                  <td>{c.name}</td>
+                  <td>{c.status}</td>
+                  <td>{c.clicks}</td>
+                  <td>₹{(c.cost*83).toFixed(2)}</td>
+                  <td>{c.impressions}</td>
+                </tr>
+              ))}
+              {filtered.length === 0 && (
+                <tr>
+                  <td colSpan="5" className="no-data">
+                    No campaigns found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }
