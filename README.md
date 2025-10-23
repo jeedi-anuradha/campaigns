@@ -33,7 +33,7 @@ iii.Create a .env file inside the backend folder and add:
 iv.Start the backend server:
 
     node server.js
-    The backend will run on: http://localhost:3001
+    The backend will run on: http://localhost:5173/
 
 3. Run the Frontend
 
