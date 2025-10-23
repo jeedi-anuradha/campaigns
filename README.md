@@ -32,8 +32,8 @@ iii.Create a .env file inside the backend folder and add:
 
 iv.Start the backend server:
 
-    node server.js
-    The backend will run on: http://localhost:5173/
+    npm start
+    The backend will run on: http://localhost:5001
 
 3. Run the Frontend
 
@@ -55,12 +55,12 @@ iii.In MainPage.jsx, make sure the fetch URL points to your backend:
 iv.Start the frontend:
 
     npm run dev
-    The frontend will run on: http://localhost:3000
+    The frontend will run on: http://localhost:5173/
 
 
 4. Access the Application
 
-Open your browser and go to: http://localhost:3000
+Open your browser and go to: http://localhost:5173/
 
 You’ll see the list of campaigns fetched from your backend API.
 
